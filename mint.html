@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLOTH SQUAD NFT</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, #8b5cf6 0%, transparent 40%),
+        radial-gradient(circle at bottom right, #ec4899 0%, transparent 45%),
+        linear-gradient(180deg, #0b0218, #120422);
+      color: #ffffff;
+      overflow-x: visible;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      padding: 20px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+    }
+
+    /* HERO */
+    .hero {
+  position: relative; /* 🔑 REQUIRED */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 180px 8% 0; /* remove bottom padding */
+  gap: 50px;
+  min-height: 100vh; /* full screen */
+}
+
+
+    .hero-content {
+      max-width: 640px;
+    }
+
+    .hero-content h1 {
+      font-size: 56px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .hero-content p {
+      margin: 24px 0 38px;
+      color: #d6d0e3;
+      font-size: 15px;
+    }
+
+    /* BUTTONS */
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      padding: 12px 30px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.85;
+    }
+
+    .btn-secondary {
+      padding: 12px 30px;
+      border-radius: 12px;
+      border: 1px solid #7c3aed;
+      font-weight: 500;
+      background: transparent;
+      transition: 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(168, 85, 247, 0.15);
+    }
+
+    /* STATS */
+    /* STATS CONTAINER */
+.stats {
+  margin-top: 48px;
+  
+}
+
+/* mobile + tablet */
+@media (max-width: 1024px) {
+  .stats {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+/* ONE shared border */
+.stat-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* spreads stats evenly */
+  gap: 0;                         /* let space-between do the work */
+  width: 450px;                   /* ⬅ increase border length */
+  padding: 24px 32px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+}
+
+
+
+
+/* Individual stat (NO border) */
+.stat {
+  text-align: center;
+  flex: 1;              /* each stat gets equal width */
+}
+
+
+.stat h3 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 6px;
+  color: #a855f7; /* purple */
+}
+
+
+.stat span {
+  font-size: 14px;
+  color: #cfc8dc;
+}
+
+
+
+
+
+    /* IMAGE */
+    .hero-image {
+  position: absolute;
+  bottom: 0;   /* ⬅ bottom edge */
+  right: 0;    /* ⬅ right edge */
+}
+
+.hero-image img {
+  max-width: 460px;
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 70px rgba(168, 85, 247, 0.6));
+}
+
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .stats {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .navbar nav {
+        display: none;
+      }
+
+
+    }
+  </style>
+  
+  <style>
+
+      .collect-wrap {
+  display: inline-block;
+  position: relative;
+  margin-top: 8px;
+}
+
+.collect-nft {
+  position: relative;
+  display: inline-block;
+  padding: 8px 26px;
+  border-radius: 14px;
+  color: #ffffff;
+  font-weight: 800;
+  z-index: 1;
+}
+
+/* Gradient border glow */
+.collect-nft::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #a855f7, #ec4899, #22d3ee);
+  z-index: -1;
+}
+
+/* Inner dark background so it looks like a border */
+.collect-nft::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 12px;
+  background: rgba(18, 4, 34, 0.95);
+  z-index: -1;
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;     /* 🔑 important */
+    padding: 140px 6% 0;
+  }
+
+  .hero-image {
+    position: relative;   /* reset absolute */
+    bottom: auto;
+    right: auto;
+    margin-top: 40px;
+  }
+
+  .hero-image img {
+    max-width: 320px;     /* smaller image */
+    filter: drop-shadow(0 0 40px rgba(168, 85, 247, 0.45));
+    content: url("images/heromimg.png"); /* 🔥 swap image */
+  }
+
+  .hero-content {
+    flex: 1;              /* 🔥 pushes image to bottom */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+.world-of-ponke {
+  background: #ffffff;
+  padding: 80px 0;
+  font-family: sans-serif;
+
+ 
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  padding: 0 20px;
+}
+
+/* TEXT */
+.text-area h2 {
+  font-size: 100px;
+  font-weight: 800;
+  line-height: 1;
+  color: black;
+  margin-bottom: 20px;
+}
+
+.text-area h2 span {
+  display: block; /* forces new line */
+}
+
+.text-area .line-2 {
+  margin-top: 4px; /* spacing between World Of and Ponke */
+}
+
+
+.text-area h2 span {
+  display: block; /* forces new line */
+}
+
+.text-area .line-2 {
+  margin-top: 6px; /* spacing between World Of and Ponke */
+}
+
+.text-area p {
+  font-size: 20px;
+  line-height: 1.6;
+  font-weight: 600;
+  
+  color: black;
+  margin-bottom: 30px;
+}
+
+/* GRID */
+.grid-area {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 180px;
+  gap: 20px;
+}
+
+.card {
+  background: #eaeaea;
+  border-radius: 24px;
+}
+
+/* TALL IMAGES */
+.card.tall {
+  grid-row: span 2;
+}
+
+/* INSTAGRAM CARD */
+.card.insta {
+  background: #A855F7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* GREEN STATEMENT */
+.card.green {
+  background: #EC4899;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  text-align: center;
+  padding: 20px;
+  font-size: 18px;
+}
+
+/* CTA BUTTON */
+.cta {
+  margin: 80px auto 0;
+  width: fit-content;
+  background: #000000;
+  color: #ffffff;
+  padding: 18px 40px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  margin-right: 8%;
+   margin-top: 1%;
+}
+
+.cta span {
+  font-weight: 900;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .text-area {
+    text-align: center;
+  }
+
+  .text-area p {
+    margin: auto;
+  }
+
+  .grid-area {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 160px;
+  }
+
+  .card.tall {
+    grid-row: span 1;
+  }
+
+  .cta {
+    width: 90%;
+    text-align: center;
+  }
+}
+
+
+     /* HEIGHT VARIANTS */
+.m-img.tall {
+  height: 420px;
+}
+
+.m-img.square {
+  height: 200px;
+}
+
+.m-img.rect {
+  height: 280px;
+}
+
+.m-img:not(.tall):not(.square):not(.rect) {
+  height: 240px;
+}
+
+.masonry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+/* BASE IMAGE */
+.m-img {
+  width: calc(50% - 11px);
+  background: #d9d9d9;
+  border-radius: 26px;
+}
+
+.world-content {
+  transform: scale(0.85);
+  transform-origin: top center;
+}
+
+.card img {
+  width: 100%;       /* fill the card horizontally */
+  height: 100%;      /* fill the card vertically */
+  object-fit: cover; /* crop/scale image to cover card without distortion */
+  border-radius: 24px; /* match card rounding */
+  display: block;    /* remove extra space under image */
+}
+
+
+/* NAVBAR base */
+.navbar{
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  z-index: 999;
+  padding: 20px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  transition: background 0.25s ease, backdrop-filter 0.25s ease, border-color 0.25s ease;
+}
+
+/* When scrolled -> glass blur */
+.navbar.scrolled{
+  background: rgba(18, 4, 34, 0.45); /* dark glass */
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+/* Desktop links */
+.nav-links{
+  display: flex;
+  gap: 40px;
+  font-weight: 500;
+  color: #000000;
+}
+
+/* Right side */
+.nav-right{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Hamburger hidden on desktop */
+.hamburger{
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.hamburger span{
+  position: absolute;
+  width: 18px;
+  height: 2px;
+  background: #fff;
+  transition: 0.2s;
+}
+
+.hamburger span:nth-child(1){ transform: translateY(-6px); }
+.hamburger span:nth-child(2){ transform: translateY(0); }
+.hamburger span:nth-child(3){ transform: translateY(6px); }
+
+/* X animation */
+.hamburger.active span:nth-child(1){ transform: rotate(45deg); }
+.hamburger.active span:nth-child(2){ opacity: 0; }
+.hamburger.active span:nth-child(3){ transform: rotate(-45deg); }
+
+/* Mobile menu panel */
+.mobile-menu{
+  position: absolute;
+  top: 100%;
+  left: 8%;
+  right: 8%;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 16px;
+
+  background: rgba(18, 4, 34, 0.70);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.12);
+
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-menu a{
+  padding: 12px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 700;
+}
+
+.mobile-menu a:hover{
+  background: rgba(255,255,255,0.08);
+}
+
+/* Show hamburger + hide desktop links on tablet/mobile */
+@media (max-width: 1024px){
+  .nav-links{ display: none; }
+  .hamburger{ display: inline-flex; }
+}
+
+
+.wallet-btn {
+  background: #2b2b2b; /* dark ash */
+  color: #ffffff;
+  border: 1px solid #3a3a3a;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 150px;
+}
+
+.wallet-btn:hover {
+  background: #343434;
+}
+
+.wallet-connected {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.wallet-network {
+  font-size: 12px;
+  color: #aaaaaa;
+}
+
+.wallet-address {
+  font-size: 14px;
+  font-weight: 600;
+}
+</style>
+
+
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+ <header class="navbar" id="navbar">
+  <img src="images/logo.png" alt="Logo" class="h-20">
+
+  <!-- Desktop Menu -->
+  <nav class="nav-links">
+    <a href="#" class="hover:opacity-70">About</a>
+    <a href="#" class="hover:opacity-70">Ecosystem</a>
+    <a href="#" class="hover:opacity-70">Token</a>
+    <a href="#" class="hover:opacity-70">Integrations</a>
+    <a href="#" class="hover:opacity-70 flex items-center gap-1">
+      Shop <span>↗</span>
+    </a>
+  </nav>
+
+  <!-- Right side -->
+  <div class="nav-right">
+    <div class="wallet-wrap" style="position:relative; display:inline-block;">
+  <button id="walletBtn" class="wallet-btn">Connect Wallet</button>
+
+  <div id="walletMenu" class="hidden" style="position:absolute; right:0; top:calc(100% + 8px); background:#2b2b2b; border:1px solid #3a3a3a; border-radius:12px; padding:6px; min-width:170px;">
+    <button id="disconnectBtn" style="width:100%; text-align:left; background:transparent; color:#fff; border:0; padding:10px; border-radius:10px; cursor:pointer;">
+      Disconnect
+    </button>
+  </div>
+</div>
+
+<div id="walletModal" class="hidden" style="position:fixed; inset:0; z-index:1000;">
+  <div id="walletModalBackdrop" style="position:absolute; inset:0; background:rgba(0,0,0,.6); backdrop-filter:blur(6px);"></div>
+
+  <div style="position:relative; width:min(420px, calc(100% - 28px)); margin:10vh auto 0; background:#2b2b2b; border:1px solid #3a3a3a; border-radius:16px; padding:14px; color:#fff;">
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:4px 4px 10px;">
+      <div style="font-weight:800;">Connect a wallet</div>
+      <button id="walletModalClose" style="background:transparent; border:0; color:#cfcfcf; font-size:18px; cursor:pointer;">✕</button>
+    </div>
+
+    <button id="optMetaMask" style="width:100%; text-align:left; border:1px solid #3a3a3a; background:#262626; color:#fff; padding:12px; border-radius:14px; cursor:pointer; margin-top:10px;">
+      <div style="font-weight:800;">MetaMask (Browser)</div>
+      <div style="font-size:12px; color:#bdbdbd; margin-top:4px;">Connect using your installed wallet</div>
+    </button>
+
+    <button id="optWalletConnect" style="width:100%; text-align:left; border:1px solid #3a3a3a; background:#262626; color:#fff; padding:12px; border-radius:14px; cursor:pointer; margin-top:10px;">
+      <div style="font-weight:800;">WalletConnect</div>
+      <div style="font-size:12px; color:#bdbdbd; margin-top:4px;">Scan QR with mobile wallet</div>
+    </button>
+  </div>
+</div>
+
+
+<p id="walletStatus" style="margin-top:10px;"></p>
+
+    <!-- Hamburger (Mobile/Tablet) -->
+    <button class="hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Panel -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#">About</a>
+    <a href="#">Ecosystem</a>
+    <a href="#">Token</a>
+    <a href="#">Integrations</a>
+    <a href="#">Shop ↗</a>
+  </div>
+</header>
+
+<main class="mint-page">
+
+  <!-- TOP BANNER CARD -->
+  <section class="mint-hero">
+  <div class="mint-hero-card mint-hero-full">
+
+    <!-- Banner image -->
+    <img class="mint-hero-bg" src="images/banner2.png" alt="Sloth Squad Banner">
+
+    <!-- Text overlay -->
+    <div class="mint-hero-overlay">
+      <div class="mint-title">
+        <span class="tag">SLOTH</span>
+        <span class="tag tag-alt">SQUAD</span>
+      </div>
+
+      <div class="mint-title">
+        <span class="tag">NFT</span>
+        <span class="tag tag-alt">COLLECTION</span>
+      </div>
+
+      <p class="mint-sub">Mint your Sloth Squad on Base.</p>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- DIAGONAL TICKER STRIP -->
+  <section class="ticker-wrap">
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>• SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD •</span>
+        <span>• SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD •</span>
+        <span>• SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD •</span>
+        <span>• SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD •</span>
+        <span>• SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD •</span>
+        <span>• SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD • SLOTH SQUAD •</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINT SECTION -->
+  <section class="mint-center">
+    <div class="mint-circles">
+      <div class="circle c1"><img src="images/pic1.jpg" alt=""></div>
+      <div class="circle c2"><img src="images/art1.png" alt=""></div>
+      <div class="circle c3"><img src="images/PIC1.png" alt=""></div>
+      <div class="circle c4"><img src="images/pic20.png" alt=""></div>
+    </div>
+
+    <h2 class="pixel-title">PRESALE</h2>
+    <p class="mint-small">Get your NFT</p>
+
+    <div class="mint-cost">
+      <span class="label">COST</span>
+      <span class="value">0.03 ETH + GAS FEE</span>
+    </div>
+
+    <div class="qty-row">
+      <button class="qty-btn" id="minusBtn">−</button>
+      <div class="qty-value" id="qtyValue">1</div>
+      <button class="qty-btn" id="plusBtn">+</button>
+    </div>
+
+    <button class="mint-btn" id="mintBtn">MINT</button>
+
+    <p class="mint-hint">Connect wallet first. Mint button can call your contract later.</p>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="roadmap">
+    <h2 class="pixel-title">ROADMAP</h2>
+
+    <div class="roadmap-grid">
+      <div class="step left">
+        <div class="step-badge">STAGE 1</div>
+        <h3>WELCOME</h3>
+        <p>Launch website, socials, and mint page setup.</p>
+      </div>
+
+      <div class="step right">
+        <div class="step-badge">STAGE 2</div>
+        <h3>PRESALE SLOTS</h3>
+        <p>Presale mint + community incentives + early rewards.</p>
+      </div>
+
+      <div class="step left">
+        <div class="step-badge">STAGE 3</div>
+        <h3>WHITELIST</h3>
+        <p>Allowlist mint + special access for early supporters.</p>
+      </div>
+
+      <div class="step right">
+        <div class="step-badge">STAGE 4</div>
+        <h3>RARE REVEALS</h3>
+        <p>Reveal rare traits + community events + collaborations.</p>
+      </div>
+
+      <div class="step left">
+        <div class="step-badge">STAGE 5</div>
+        <h3>UTILITY DROP</h3>
+        <p>Holder benefits, merch access, and future drops.</p>
+      </div>
+
+      <div class="step right">
+        <div class="step-badge">STAGE 6</div>
+        <h3>PHASE 2 LAUNCH</h3>
+        <p>Expansion, bigger roadmap, staking/claim system (optional).</p>
+      </div>
+
+      <!-- dotted connector line (visual) -->
+      <div class="road-line" aria-hidden="true"></div>
+    </div>
+  </section>
+
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+/* ===== Mint Page Overrides ===== */
+.mint-page{
+  background: #ffffff;
+  color: #111;
+  padding-top: 120px; /* because navbar is fixed */
+  overflow-x: hidden;
+}
+
+/* if you want navbar text visible on white */
+/* ===== Hero Card (FULL IMAGE + TEXT OVERLAY) ===== */
+
+
+/* ===== Hero Card (BIG HERO) ===== */
+.mint-hero{ padding: 30px 8% 10px; }
+
+.mint-hero-card.mint-hero-full{
+  position: relative;
+  border: 2px solid #111;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f5f5f5;
+  box-shadow: 0 12px 0 rgba(0,0,0,0.12);
+
+  /* ✅ BIG HERO HEIGHT */
+  height: 420px;
+}
+
+/* Banner fills full hero */
+.mint-hero-bg{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dark overlay for readability */
+.mint-hero-card.mint-hero-full::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.62), rgba(0,0,0,0.10));
+}
+
+/* Text overlay */
+.mint-hero-overlay{
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  max-width: 600px;
+}
+
+/* Make the tags larger for hero feel */
+.mint-title{ display:flex; gap:12px; flex-wrap:wrap; }
+
+.tag{
+  border:2px solid #111;
+  background:#d7f26b;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  font-size: 18px;
+}
+
+.tag-alt{ background:#c9d1ff; }
+
+.mint-sub{
+  color:#fff !important;
+  font-weight:800;
+  font-size: 16px;
+  opacity: 0.95;
+}
+
+/* ✅ Responsive: adjust height on smaller screens */
+@media (max-width: 900px){
+  .mint-hero-card.mint-hero-full{ height: 360px; }
+  .mint-hero-overlay{ padding: 22px; max-width: 100%; }
+  .tag{ font-size: 16px; padding: 9px 14px; }
+}
+
+@media (max-width: 520px){
+  .mint-hero-card.mint-hero-full{ height: 300px; }
+  .tag{ font-size: 14px; padding: 8px 12px; }
+  .mint-sub{ font-size: 14px; }
+}
+
+
+
+.tag-alt{ background:#c9d1ff; }
+.mint-sub{ font-weight:700; color:#222; opacity:0.9; }
+
+/* ===== Diagonal Ticker ===== */
+.ticker-wrap{ padding: 10px 0 20px; }
+.ticker{
+  transform: rotate(-8deg);
+  border-top: 2px solid #111;
+  border-bottom: 2px solid #111;
+  background: #d7f26b;
+  overflow: hidden;
+}
+.ticker-track{
+  display: flex;
+  gap: 60px;
+
+
+  white-space: nowrap;
+  padding: 10px 0;
+  animation: ticker 14s linear infinite;
+  font-weight: 900;
+}
+@keyframes ticker{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(-50%); }
+}
+
+/* ===== Pixel-ish headings ===== */
+.pixel-title{
+  font-size: clamp(42px, 6vw, 74px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-align: center;
+  margin: 30px 0 10px;
+  color:#111;
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+}
+
+/* ===== Mint Center ===== */
+.mint-center{
+  position: relative;
+  padding: 30px 8% 80px;
+  text-align: center;
+}
+.mint-small{ font-weight:800; margin-top:4px; }
+.mint-cost{ margin-top: 14px; }
+.mint-cost .label{ display:block; font-weight:900; opacity:.7; font-size:12px; letter-spacing:1px; }
+.mint-cost .value{ font-weight:900; color:#1f6feb; }
+
+.qty-row{
+  margin: 22px auto 18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap: 14px;
+}
+.qty-btn{
+  width: 44px; height: 44px;
+  border-radius: 999px;
+  border:2px solid #111;
+  background:#fff;
+  font-weight: 900;
+  font-size: 18px;
+  cursor:pointer;
+}
+.qty-value{ font-size: 20px; font-weight: 900; width: 38px; text-align:center; }
+
+.mint-btn{
+  border:2px solid #111;
+  background:#d7f26b;
+  padding: 14px 44px;
+  border-radius: 999px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor:pointer;
+  box-shadow: 0 10px 0 rgba(0,0,0,0.15);
+  transition: transform .15s ease;
+}
+.mint-btn:active{ transform: translateY(2px); }
+
+.mint-hint{
+  margin-top: 14px;
+  font-weight: 700;
+  opacity: .7;
+  font-size: 13px;
+}
+
+/* floating circles like the reference */
+.mint-circles{
+  position:absolute;
+  inset: 0;
+  pointer-events:none;
+}
+.circle{
+  width: 120px; height: 120px;
+  border-radius: 999px;
+  border: 2px solid #111;
+  overflow: hidden;
+  background: #eee;
+  position:absolute;
+}
+.circle img{ width:100%; height:100%; object-fit:cover; display:block; }
+.c1{ left: 9%; top: 20%; }
+.c2{ right: 10%; top: 18%; }
+.c3{ left: 18%; bottom: 10%; width: 90px; height: 90px; }
+.c4{ right: 16%; bottom: 8%; width: 140px; height: 140px; }
+
+/* ===== Roadmap ===== */
+.roadmap{ padding: 10px 8% 120px; }
+.roadmap-grid{
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 40px;
+  padding-top: 20px;
+}
+.step{
+  border:2px solid #111;
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 10px 0 rgba(0,0,0,0.12);
+  background: #f7f7f7;
+}
+.step h3{ font-weight: 900; margin-top: 8px; font-size: 18px; }
+.step p{ margin-top: 8px; font-weight: 700; opacity: .85; font-size: 14px; }
+.step-badge{
+  display:inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border:2px solid #111;
+  background: #d7f26b;
+  font-weight: 900;
+  font-size: 12px;
+}
+
+/* alternate colors like the screenshot */
+.step.left:nth-of-type(1){ background:#c9d1ff; }
+.step.right:nth-of-type(2){ background:#7be0e7; }
+.step.left:nth-of-type(3){ background:#ff72c3; }
+.step.right:nth-of-type(4){ background:#ffa53a; }
+.step.left:nth-of-type(5){ background:#c9d1ff; }
+.step.right:nth-of-type(6){ background:#79a7ff; }
+
+/* dotted center line */
+.road-line{
+  position:absolute;
+  left: 50%;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    to bottom,
+    #111 0 8px,
+    transparent 8px 18px
+  );
+  opacity: .35;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px){
+  .mint-hero-card{ grid-template-columns: 1fr; }
+  .roadmap-grid{ grid-template-columns: 1fr; }
+  .road-line{ display:none; }
+  .circle{ display:none; } /* keep it clean on mobile */
+}
+
+.wallet-dot{
+  width:8px; height:8px; border-radius:50%;
+  background:#1f6feb;
+  display:inline-block;
+}
+
+</style>
+
+
+
+<script>
+  const qtyValue = document.getElementById("qtyValue");
+  const minusBtn = document.getElementById("minusBtn");
+  const plusBtn  = document.getElementById("plusBtn");
+
+  let qty = 1;
+  function renderQty(){ qtyValue.textContent = String(qty); }
+
+  minusBtn.addEventListener("click", () => {
+    qty = Math.max(1, qty - 1);
+    renderQty();
+  });
+
+  plusBtn.addEventListener("click", () => {
+    qty = Math.min(10, qty + 1); // cap at 10 like many mint sites
+    renderQty();
+  });
+
+  renderQty();
+</script>
+
+
+
+<footer class="footer">
+
+  <img src="images/footer.png" class="footer-skyline" alt="">
+
+  <div class="footer-content">
+    <div class="footer-cols">
+      <div>
+        <h4>About us</h4>
+        <a href="#">About</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+
+      <div>
+        <h4>Support</h4>
+        <a href="#">Contact</a>
+        <a href="#">Safety tips</a>
+      </div>
+
+      <div>
+        <h4>Resources</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+  </div>
+
+</footer>
+
+
+
+
+<style>
+.footer{
+  position: relative;
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
+  color: #fff;
+  padding-top: 220px;  /* space for skyline */
+  padding-bottom: 80px;
+  overflow: hidden;
+}
+
+/* Skyline fixed to top */
+.footer-skyline{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Footer content layout */
+.footer-content{
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+}
+
+.footer-cols{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 80px;
+}
+
+.footer-cols h4{
+  font-size: 18px;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+.footer-cols a{
+  display: block;
+  margin-bottom: 10px;
+  color: #f3e8ff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.footer-cols a:hover{
+  color: #ffffff;
+}
+
+</style>
+
+<script>
+  // Blur background on scroll
+  const navbar = document.getElementById("navbar");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 20) navbar.classList.add("scrolled");
+    else navbar.classList.remove("scrolled");
+  });
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById("menuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  menuBtn.addEventListener("click", () => {
+    const isOpen = mobileMenu.style.display === "flex";
+    mobileMenu.style.display = isOpen ? "none" : "flex";
+    menuBtn.classList.toggle("active");
+    menuBtn.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  // Close menu when clicking a link
+  mobileMenu.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => {
+      mobileMenu.style.display = "none";
+      menuBtn.classList.remove("active");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script type="module">
+  import { EthereumProvider } from "https://esm.sh/@walletconnect/ethereum-provider@2.23.5";
+
+  // ====== CONFIG ======
+  const BASE_CHAIN_ID_DEC = 8453;
+  const BASE_CHAIN_ID_HEX = "0x2105";
+  const BASE_MAINNET = {
+    chainId: BASE_CHAIN_ID_HEX,
+    chainName: "Base",
+    nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+    rpcUrls: ["https://mainnet.base.org"],
+    blockExplorerUrls: ["https://basescan.org"],
+  };
+
+  // ====== NFT CONTRACT CONFIG ======
+const NFT_CONTRACT_ADDRESS = "0xYOUR_CONTRACT_ADDRESS_HERE";
+
+// Minimal ABI (only what we need)
+const NFT_ABI = [
+  "function mint(uint256 quantity) payable",
+  // optional but useful:
+  "function totalSupply() view returns (uint256)",
+  "function maxSupply() view returns (uint256)"
+];
+
+// Mint price per NFT (example 0.03 ETH). Must match your contract price.
+const MINT_PRICE_ETH = "0.03";
+
+
+  const WC_PROJECT_ID = "f4b41f8562608df84ed5f976a0104637"; // required
+
+  // ====== UI ELEMENTS ======
+  const walletBtn = document.getElementById("walletBtn");
+  const walletMenu = document.getElementById("walletMenu");
+  const disconnectBtn = document.getElementById("disconnectBtn");
+
+  const walletModal = document.getElementById("walletModal");
+  const walletModalClose = document.getElementById("walletModalClose");
+  const walletModalBackdrop = document.getElementById("walletModalBackdrop");
+  const optMetaMask = document.getElementById("optMetaMask");
+  const optWalletConnect = document.getElementById("optWalletConnect");
+
+  // ====== STATE ======
+  let activeType = null; // "metamask" | "walletconnect"
+  let wcProvider = null;
+  let ethersProvider = null;
+  let signer = null;
+  let currentAddress = null;
+
+  // ====== HELPERS ======
+  const short = (a) => a ? `${a.slice(0,6)}...${a.slice(-4)}` : "";
+
+  function setConnectedUI(address) {
+    currentAddress = address;
+    walletBtn.innerHTML = `
+      <div class="wallet-connected">
+        <div class="wallet-network"><span class="wallet-dot"></span>Base ETH</div>
+        <div class="wallet-address">${short(address)}</div>
+      </div>
+    `;
+  }
+
+  function setDisconnectedUI() {
+    currentAddress = null;
+    walletBtn.textContent = "Connect Wallet";
+    walletMenu.classList.add("hidden");
+  }
+
+  function openModal() {
+    walletModal.classList.remove("hidden");
+    walletModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeModal() {
+    walletModal.classList.add("hidden");
+    walletModal.setAttribute("aria-hidden", "true");
+  }
+
+  async function ensureBaseInjected(ethereum) {
+    try {
+      await ethereum.request({
+        method: "wallet_switchEthereumChain",
+        params: [{ chainId: BASE_CHAIN_ID_HEX }],
+      });
+    } catch (err) {
+      if (err?.code === 4902) {
+        await ethereum.request({
+          method: "wallet_addEthereumChain",
+          params: [BASE_MAINNET],
+        });
+      } else {
+        throw err;
+      }
+    }
+  }
+
+
+
+  // ====== CONNECT: MetaMask ======
+  async function connectMetaMask() {
+    if (!window.ethereum || !window.ethereum.isMetaMask) {
+      alert("MetaMask not detected in this browser.");
+      return;
+    }
+    await window.ethereum.request({ method: "eth_requestAccounts" });
+    await ensureBaseInjected(window.ethereum);
+
+    ethersProvider = new ethers.BrowserProvider(window.ethereum);
+    signer = await ethersProvider.getSigner();
+    const addr = await signer.getAddress();
+
+    activeType = "metamask";
+    setConnectedUI(addr);
+    closeModal();
+  }
+
+  // ====== CONNECT: WalletConnect ======
+  async function connectWalletConnect() {
+    if (!WC_PROJECT_ID || WC_PROJECT_ID.includes("PASTE_")) {
+      alert("Add your WalletConnect projectId in the code first.");
+      return;
+    }
+
+    wcProvider = await EthereumProvider.init({
+      projectId: WC_PROJECT_ID,
+      showQrModal: true,
+      optionalChains: [BASE_CHAIN_ID_DEC],
+      rpcMap: { [BASE_CHAIN_ID_DEC]: "https://mainnet.base.org" },
+      metadata: {
+        name: "Sloth Squad NFT",
+        description: "Mint & view Sloth Squad NFTs on Base",
+        url: window.location.origin,
+        icons: ["https://yourdomain.com/icon.png"], // optional
+      },
+    });
+
+    await wcProvider.connect();
+
+    ethersProvider = new ethers.BrowserProvider(wcProvider);
+    signer = await ethersProvider.getSigner();
+    const addr = await signer.getAddress();
+
+    activeType = "walletconnect";
+    setConnectedUI(addr);
+    closeModal();
+
+    wcProvider.on("disconnect", () => {
+      activeType = null;
+      wcProvider = null;
+      ethersProvider = null;
+      signer = null;
+      setDisconnectedUI();
+    });
+  }
+
+  // ====== DISCONNECT ======
+  async function disconnect() {
+    walletMenu.classList.add("hidden");
+
+    // WalletConnect: real disconnect
+    if (activeType === "walletconnect" && wcProvider) {
+      try {
+        await wcProvider.disconnect();
+      } catch (e) {
+        console.error(e);
+      }
+      activeType = null;
+      wcProvider = null;
+      ethersProvider = null;
+      signer = null;
+      setDisconnectedUI();
+      return;
+    }
+
+    // MetaMask: cannot truly disconnect programmatically
+    if (activeType === "metamask") {
+      // We only reset your UI state.
+      // User can remove site in MetaMask > Connected sites.
+      activeType = null;
+      ethersProvider = null;
+      signer = null;
+      setDisconnectedUI();
+      return;
+    }
+
+    setDisconnectedUI();
+  }
+
+  // ====== BUTTON + MENU BEHAVIOR ======
+  walletBtn.addEventListener("click", () => {
+    // If connected: toggle disconnect menu
+    if (currentAddress) {
+      walletMenu.classList.toggle("hidden");
+      return;
+    }
+    // If not connected: show options
+    openModal();
+  });
+
+  disconnectBtn.addEventListener("click", disconnect);
+
+  // Close modal
+  walletModalClose.addEventListener("click", closeModal);
+  walletModalBackdrop.addEventListener("click", closeModal);
+
+  // Options
+  optMetaMask.addEventListener("click", async () => {
+    try { await connectMetaMask(); } catch (e) { console.error(e); alert(e?.message || "MetaMask connect failed"); }
+  });
+
+  optWalletConnect.addEventListener("click", async () => {
+    try { await connectWalletConnect(); } catch (e) { console.error(e); alert(e?.message || "WalletConnect failed"); }
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!walletMenu.classList.contains("hidden")) {
+      const wrap = document.querySelector(".wallet-wrap");
+      if (wrap && !wrap.contains(e.target)) walletMenu.classList.add("hidden");
+    }
+  });
+
+  // Optional: auto-detect already connected MetaMask on load
+  async function checkAlreadyConnected() {
+    if (!window.ethereum) return;
+    try {
+      const accounts = await window.ethereum.request({ method: "eth_accounts" });
+      if (accounts && accounts.length) {
+        // If chain not base, we still show address; user can click to switch later
+        activeType = window.ethereum.isMetaMask ? "metamask" : null;
+        setConnectedUI(accounts[0]);
+      }
+    } catch (e) {}
+  }
+  checkAlreadyConnected();
+
+  // Update UI if user changes accounts in MetaMask
+  if (window.ethereum) {
+    window.ethereum.on("accountsChanged", (accounts) => {
+      if (!accounts.length) {
+        activeType = null;
+        setDisconnectedUI();
+      } else {
+        setConnectedUI(accounts[0]);
+      }
+    });
+  }
+
+  async function mintNow(quantity) {
+  if (!signer) {
+    alert("Please connect your wallet first.");
+    return;
+  }
+
+  // Ensure Base network
+  const net = await ethersProvider.getNetwork();
+  if (Number(net.chainId) !== BASE_CHAIN_ID_DEC) {
+    alert("Please switch to Base network first.");
+    return;
+  }
+
+  const mintBtn = document.getElementById("mintBtn");
+  const oldText = mintBtn.textContent;
+
+  try {
+    mintBtn.disabled = true;
+    mintBtn.textContent = "MINTING...";
+    mintBtn.style.opacity = "0.7";
+    mintBtn.style.cursor = "not-allowed";
+
+    const contract = new ethers.Contract(NFT_CONTRACT_ADDRESS, NFT_ABI, signer);
+
+    // Total cost = price * quantity
+    const totalCost = ethers.parseEther(MINT_PRICE_ETH) * BigInt(quantity);
+
+    // Call mint (this opens wallet pop-up for user to sign)
+    const tx = await contract.mint(quantity, { value: totalCost });
+
+    // Wait for confirmation
+    await tx.wait();
+
+    alert("Mint successful! 🎉 Check your wallet / OpenSea.");
+  } catch (err) {
+    console.error(err);
+
+    // Friendly errors
+    const msg =
+      err?.shortMessage ||
+      err?.reason ||
+      err?.message ||
+      "Mint failed.";
+    alert(msg);
+  } finally {
+    mintBtn.disabled = false;
+    mintBtn.textContent = oldText;
+    mintBtn.style.opacity = "1";
+    mintBtn.style.cursor = "pointer";
+  }
+}
+
+document.getElementById("mintBtn").addEventListener("click", async () => {
+  const qtyEl = document.getElementById("qtyValue");
+  const quantity = Number(qtyEl?.textContent || "1");
+  await mintNow(quantity);
+});
+
+
+
+</script>
+
+
+
+
+</body>
+</html>

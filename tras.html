@@ -1,0 +1,39 @@
+ <div class="masonry">
+        <div class="m-img tall"></div>
+        <div class="m-img square"></div>
+        <div class="m-img rect"></div>
+        <div class="m-img rect"></div>
+        <div class="m-img square"></div>
+      </div>
+
+
+      /* HEIGHT VARIANTS */
+.m-img.tall {
+  height: 420px;
+}
+
+.m-img.square {
+  height: 200px;
+}
+
+.m-img.rect {
+  height: 280px;
+}
+
+.m-img:not(.tall):not(.square):not(.rect) {
+  height: 240px;
+}
+
+.masonry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+/* BASE IMAGE */
+.m-img {
+  width: calc(50% - 11px);
+  background: #d9d9d9;
+  border-radius: 26px;
+}

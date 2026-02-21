@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLOTH SQUAD NFT</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, #8b5cf6 0%, transparent 40%),
+        radial-gradient(circle at bottom right, #ec4899 0%, transparent 45%),
+        linear-gradient(180deg, #0b0218, #120422);
+      color: #ffffff;
+      overflow-x: visible;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      padding: 20px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+    }
+
+    /* HERO */
+    .hero {
+  position: relative; /* 🔑 REQUIRED */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 180px 8% 0; /* remove bottom padding */
+  gap: 50px;
+  min-height: 100vh; /* full screen */
+}
+
+
+    .hero-content {
+      max-width: 640px;
+    }
+
+    .hero-content h1 {
+      font-size: 56px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .hero-content p {
+      margin: 24px 0 38px;
+      color: #d6d0e3;
+      font-size: 15px;
+    }
+
+    /* BUTTONS */
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      padding: 12px 30px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.85;
+    }
+
+    .btn-secondary {
+      padding: 12px 30px;
+      border-radius: 12px;
+      border: 1px solid #7c3aed;
+      font-weight: 500;
+      background: transparent;
+      transition: 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(168, 85, 247, 0.15);
+    }
+
+    /* STATS */
+    /* STATS CONTAINER */
+.stats {
+  margin-top: 48px;
+  
+}
+
+/* mobile + tablet */
+@media (max-width: 1024px) {
+  .stats {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+/* ONE shared border */
+.stat-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* spreads stats evenly */
+  gap: 0;                         /* let space-between do the work */
+  width: 450px;                   /* ⬅ increase border length */
+  padding: 24px 32px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+}
+
+
+
+
+/* Individual stat (NO border) */
+.stat {
+  text-align: center;
+  flex: 1;              /* each stat gets equal width */
+}
+
+
+.stat h3 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 6px;
+  color: #a855f7; /* purple */
+}
+
+
+.stat span {
+  font-size: 14px;
+  color: #cfc8dc;
+}
+
+
+
+
+
+    /* IMAGE */
+    .hero-image {
+  position: absolute;
+  bottom: 0;   /* ⬅ bottom edge */
+  right: 0;    /* ⬅ right edge */
+}
+
+.hero-image img {
+  max-width: 460px;
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 70px rgba(168, 85, 247, 0.6));
+}
+
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .stats {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .navbar nav {
+        display: none;
+      }
+
+
+    }
+  </style>
+  
+  <style>
+
+      .collect-wrap {
+  display: inline-block;
+  position: relative;
+  margin-top: 8px;
+}
+
+.collect-nft {
+  position: relative;
+  display: inline-block;
+  padding: 8px 26px;
+  border-radius: 14px;
+  color: #ffffff;
+  font-weight: 800;
+  z-index: 1;
+}
+
+/* Gradient border glow */
+.collect-nft::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #a855f7, #ec4899, #22d3ee);
+  z-index: -1;
+}
+
+/* Inner dark background so it looks like a border */
+.collect-nft::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 12px;
+  background: rgba(18, 4, 34, 0.95);
+  z-index: -1;
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;     /* 🔑 important */
+    padding: 140px 6% 0;
+  }
+
+  .hero-image {
+    position: relative;   /* reset absolute */
+    bottom: auto;
+    right: auto;
+    margin-top: 40px;
+  }
+
+  .hero-image img {
+    max-width: 320px;     /* smaller image */
+    filter: drop-shadow(0 0 40px rgba(168, 85, 247, 0.45));
+    content: url("images/heromimg.png"); /* 🔥 swap image */
+  }
+
+  .hero-content {
+    flex: 1;              /* 🔥 pushes image to bottom */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+.world-of-ponke {
+  background: #ffffff;
+  padding: 80px 0;
+  font-family: sans-serif;
+
+ 
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  padding: 0 20px;
+}
+
+/* TEXT */
+.text-area h2 {
+  font-size: 100px;
+  font-weight: 800;
+  line-height: 1;
+  color: black;
+  margin-bottom: 20px;
+}
+
+.text-area h2 span {
+  display: block; /* forces new line */
+}
+
+.text-area .line-2 {
+  margin-top: 4px; /* spacing between World Of and Ponke */
+}
+
+
+.text-area h2 span {
+  display: block; /* forces new line */
+}
+
+.text-area .line-2 {
+  margin-top: 6px; /* spacing between World Of and Ponke */
+}
+
+.text-area p {
+  font-size: 20px;
+  line-height: 1.6;
+  font-weight: 600;
+  
+  color: black;
+  margin-bottom: 30px;
+}
+
+/* GRID */
+.grid-area {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 180px;
+  gap: 20px;
+}
+
+.card {
+  background: #eaeaea;
+  border-radius: 24px;
+}
+
+/* TALL IMAGES */
+.card.tall {
+  grid-row: span 2;
+}
+
+/* INSTAGRAM CARD */
+.card.insta {
+  background: #A855F7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* GREEN STATEMENT */
+.card.green {
+  background: #EC4899;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  text-align: center;
+  padding: 20px;
+  font-size: 18px;
+}
+
+/* CTA BUTTON */
+.cta {
+  margin: 80px auto 0;
+  width: fit-content;
+  background: #000000;
+  color: #ffffff;
+  padding: 18px 40px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  margin-right: 8%;
+   margin-top: 1%;
+}
+
+.cta span {
+  font-weight: 900;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .text-area {
+    text-align: center;
+  }
+
+  .text-area p {
+    margin: auto;
+  }
+
+  .grid-area {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 160px;
+  }
+
+  .card.tall {
+    grid-row: span 1;
+  }
+
+  .cta {
+    width: 90%;
+    text-align: center;
+  }
+}
+
+
+     /* HEIGHT VARIANTS */
+.m-img.tall {
+  height: 420px;
+}
+
+.m-img.square {
+  height: 200px;
+}
+
+.m-img.rect {
+  height: 280px;
+}
+
+.m-img:not(.tall):not(.square):not(.rect) {
+  height: 240px;
+}
+
+.masonry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+/* BASE IMAGE */
+.m-img {
+  width: calc(50% - 11px);
+  background: #d9d9d9;
+  border-radius: 26px;
+}
+
+.world-content {
+  transform: scale(0.85);
+  transform-origin: top center;
+}
+
+.card img {
+  width: 100%;       /* fill the card horizontally */
+  height: 100%;      /* fill the card vertically */
+  object-fit: cover; /* crop/scale image to cover card without distortion */
+  border-radius: 24px; /* match card rounding */
+  display: block;    /* remove extra space under image */
+}
+
+
+/* NAVBAR base */
+.navbar{
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  z-index: 999;
+  padding: 20px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  transition: background 0.25s ease, backdrop-filter 0.25s ease, border-color 0.25s ease;
+}
+
+/* When scrolled -> glass blur */
+.navbar.scrolled{
+  background: rgba(18, 4, 34, 0.45); /* dark glass */
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+/* Desktop links */
+.nav-links{
+  display: flex;
+  gap: 40px;
+  font-weight: 500;
+}
+
+/* Right side */
+.nav-right{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Hamburger hidden on desktop */
+.hamburger{
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.hamburger span{
+  position: absolute;
+  width: 18px;
+  height: 2px;
+  background: #fff;
+  transition: 0.2s;
+}
+
+.hamburger span:nth-child(1){ transform: translateY(-6px); }
+.hamburger span:nth-child(2){ transform: translateY(0); }
+.hamburger span:nth-child(3){ transform: translateY(6px); }
+
+/* X animation */
+.hamburger.active span:nth-child(1){ transform: rotate(45deg); }
+.hamburger.active span:nth-child(2){ opacity: 0; }
+.hamburger.active span:nth-child(3){ transform: rotate(-45deg); }
+
+/* Mobile menu panel */
+.mobile-menu{
+  position: absolute;
+  top: 100%;
+  left: 8%;
+  right: 8%;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 16px;
+
+  background: rgba(18, 4, 34, 0.70);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.12);
+
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-menu a{
+  padding: 12px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 700;
+}
+
+.mobile-menu a:hover{
+  background: rgba(255,255,255,0.08);
+}
+
+/* Show hamburger + hide desktop links on tablet/mobile */
+@media (max-width: 1024px){
+  .nav-links{ display: none; }
+  .hamburger{ display: inline-flex; }
+}
+
+
+.wallet-btn {
+  background: #2b2b2b; /* dark ash */
+  color: #ffffff;
+  border: 1px solid #3a3a3a;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 150px;
+}
+
+.wallet-btn:hover {
+  background: #343434;
+}
+
+.wallet-connected {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.wallet-network {
+  font-size: 12px;
+  color: #aaaaaa;
+}
+
+.wallet-address {
+  font-size: 14px;
+  font-weight: 600;
+}
+</style>
+
+
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+ <header class="navbar" id="navbar">
+  <img src="images/logo.png" alt="Logo" class="h-20">
+
+  <!-- Desktop Menu -->
+  <nav class="nav-links">
+    <a href="#" class="hover:opacity-70">About</a>
+    <a href="#" class="hover:opacity-70">Ecosystem</a>
+    <a href="#" class="hover:opacity-70">Token</a>
+    <a href="#" class="hover:opacity-70">Integrations</a>
+    <a href="#" class="hover:opacity-70 flex items-center gap-1">
+      Shop <span>↗</span>
+    </a>
+  </nav>
+
+  <!-- Right side -->
+  <div class="nav-right">
+    <div class="wallet-wrap" style="position:relative; display:inline-block;">
+  <button id="walletBtn" class="wallet-btn">Connect Wallet</button>
+
+  <div id="walletMenu" class="hidden" style="position:absolute; right:0; top:calc(100% + 8px); background:#2b2b2b; border:1px solid #3a3a3a; border-radius:12px; padding:6px; min-width:170px;">
+    <button id="disconnectBtn" style="width:100%; text-align:left; background:transparent; color:#fff; border:0; padding:10px; border-radius:10px; cursor:pointer;">
+      Disconnect
+    </button>
+  </div>
+</div>
+
+<div id="walletModal" class="hidden" style="position:fixed; inset:0; z-index:1000;">
+  <div id="walletModalBackdrop" style="position:absolute; inset:0; background:rgba(0,0,0,.6); backdrop-filter:blur(6px);"></div>
+
+  <div style="position:relative; width:min(420px, calc(100% - 28px)); margin:10vh auto 0; background:#2b2b2b; border:1px solid #3a3a3a; border-radius:16px; padding:14px; color:#fff;">
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:4px 4px 10px;">
+      <div style="font-weight:800;">Connect a wallet</div>
+      <button id="walletModalClose" style="background:transparent; border:0; color:#cfcfcf; font-size:18px; cursor:pointer;">✕</button>
+    </div>
+
+    <button id="optMetaMask" style="width:100%; text-align:left; border:1px solid #3a3a3a; background:#262626; color:#fff; padding:12px; border-radius:14px; cursor:pointer; margin-top:10px;">
+      <div style="font-weight:800;">MetaMask (Browser)</div>
+      <div style="font-size:12px; color:#bdbdbd; margin-top:4px;">Connect using your installed wallet</div>
+    </button>
+
+    <button id="optWalletConnect" style="width:100%; text-align:left; border:1px solid #3a3a3a; background:#262626; color:#fff; padding:12px; border-radius:14px; cursor:pointer; margin-top:10px;">
+      <div style="font-weight:800;">WalletConnect</div>
+      <div style="font-size:12px; color:#bdbdbd; margin-top:4px;">Scan QR with mobile wallet</div>
+    </button>
+  </div>
+</div>
+
+
+<p id="walletStatus" style="margin-top:10px;"></p>
+
+    <!-- Hamburger (Mobile/Tablet) -->
+    <button class="hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Panel -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#">About</a>
+    <a href="#">Ecosystem</a>
+    <a href="#">Token</a>
+    <a href="#">Integrations</a>
+    <a href="#">Shop ↗</a>
+  </div>
+</header>
+  
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+     <h1>
+  Move Slow. Dominate <br />
+  <span class="collect-wrap">
+    <span class="collect-nft">Quietly.</span>
+  </span>
+</h1>
+
+
+      <p>
+        Own a piece of the calm revolution.
+Sloth Squad NFTs are more than art — they are identity.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="mint.html" class="btn-primary">🟢 Mint Your Sloth</a>
+        <a href="#" class="btn-secondary">🔵 View Collection</a>
+      </div>
+
+      <div class="stats">
+  <div class="stat-box">
+    <div class="stat">
+      <h3>1.5k</h3>
+      <span>Unique Sloths</span>
+    </div>
+
+    <div class="stat">
+      <h3>200+</h3>
+      <span>Airdropped</span>
+    </div>
+
+    <div class="stat">
+      <h3>500+</h3>
+      <span>Public Mint</span>
+    </div>
+  </div>
+</div>
+
+    </div>
+
+   <div class="hero-image">
+  <picture>
+    <source media="(max-width: 1024px)" srcset="images/hero-mobile.png">
+    <img src="images/heroimg.png" alt="NFT Character">
+  </picture>
+</div>
+
+  </section>
+
+
+<section class="meet-section">
+  <div class="meet-wrap">
+    <!-- Top row -->
+    <div class="meet-top">
+      <div class="meet-copy">
+        <h2 class="meet-title">Meet The Sloth</h2>
+        <p class="meet-subtitle">
+          Sloth is the calm force redefining digital culture<br />
+          building momentum one viral moment at a time
+        </p>
+      </div>
+
+      <div class="meet-controls" aria-label="Carousel controls">
+        <button class="circle-btn" id="meetPrev" aria-label="Previous">
+          <!-- left arrow -->
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button class="circle-btn" id="meetNext" aria-label="Next">
+          <!-- right arrow -->
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M9.5 18.5L16 12 9.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cards row (carousel) -->
+    <div class="meet-carousel" id="meetCarousel">
+      <!-- Card 1 -->
+      <article class="meet-card meet-card--image">
+  <img src="images/PIC1.png" alt="Card image 1" />
+  <div class="img-overlay" aria-hidden="true">
+    <!-- X icon -->
+    <svg viewBox="0 0 24 24" class="social-icon">
+      <path
+        d="M18.36 2H21.9l-7.74 8.85L23.3 22h-7.2l-5.63-6.89L4.3 22H.75l8.28-9.48L.2 2h7.38l5.08 6.24L18.36 2z"
+        fill="currentColor"
+      />
+    </svg>
+  </div>
+</article>
+
+      
+      <!-- Card 2 -->
+      <article class="meet-card meet-card--image">
+  <img src="images/Sloth.png" alt="Card image 2" />
+  <div class="img-overlay" aria-hidden="true">
+    <!-- X icon -->
+    <svg viewBox="0 0 24 24" class="social-icon" aria-hidden="true">
+  <path
+    fill="currentColor"
+    d="M7.75 2h8.5C19.44 2 22 4.56 22 7.75v8.5C22 19.44 19.44 22 16.25 22h-8.5C4.56 22 2 19.44 2 16.25v-8.5C2 4.56 4.56 2 7.75 2zm0 1.5A4.26 4.26 0 003.5 7.75v8.5A4.26 4.26 0 007.75 20.5h8.5a4.26 4.26 0 004.25-4.25v-8.5a4.26 4.26 0 00-4.25-4.25h-8.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm5.25-.88a1.13 1.13 0 110 2.26 1.13 1.13 0 010-2.26z"
+  />
+</svg>
+
+  </div>
+</article>
+
+      <!-- Card 3 (yellow stat) -->
+      <article class="meet-card meet-card--stat meet-card--yellow">
+        <div class="stat-inner">
+          <div class="stat-big">1M</div>
+          <div class="stat-small">FOLLOWERS</div>
+        </div>
+      </article>
+
+      <!-- Card 4 (green stat) -->
+      <article class="meet-card meet-card--stat meet-card--green">
+        <div class="stat-inner">
+          <div class="stat-big">3B</div>
+          <div class="stat-small">VIEWS</div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="meet-card meet-card--image">
+  <img src="https://images.unsplash.com/photo-1548142813-c348350df52b?q=80&w=1200&auto=format&fit=crop" alt="Card image 3" />
+  <div class="img-overlay" aria-hidden="true">
+    <!-- X icon -->
+    <svg viewBox="0 0 24 24" class="social-icon" aria-hidden="true">
+  <path
+    fill="currentColor"
+    d="M23.5 6.2a3.02 3.02 0 00-2.13-2.14C19.44 3.5 12 3.5 12 3.5s-7.44 0-9.37.56A3.02 3.02 0 00.5 6.2 31.7 31.7 0 000 12a31.7 31.7 0 00.5 5.8 3.02 3.02 0 002.13 2.14c1.93.56 9.37.56 9.37.56s7.44 0 9.37-.56a3.02 3.02 0 002.13-2.14A31.7 31.7 0 0024 12a31.7 31.7 0 00-.5-5.8zM9.5 15.5v-7l6 3.5-6 3.5z"
+  />
+</svg>
+
+
+  </div>
+</article>
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="meet-cta">
+      <a class="meet-btn" href="#">
+        SEE ALL SLOTH LINKS
+        <span class="meet-btn-icon" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+
+  /* make sure the card is a positioning context */
+.meet-card--image{
+  position: relative;
+}
+
+/* smooth blur + zoom */
+.meet-card--image img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter .25s ease, transform .25s ease;
+}
+
+/* overlay hidden by default */
+.meet-card--image .img-overlay{
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,0.45);
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events: none; /* overlay won't block hover */
+}
+
+/* icon */
+.meet-card--image .social-icon{
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  transform: scale(0.9);
+  transition: transform .25s ease;
+}
+
+/* hover state */
+.meet-card--image:hover img{
+  filter: blur(6px);
+  transform: scale(1.05);
+}
+
+.meet-card--image:hover .img-overlay{
+  opacity: 1;
+}
+
+.meet-card--image:hover .social-icon{
+  transform: scale(1);
+}
+
+
+  :root{
+    --bg:#ffffff;
+    --text:#0b0b0b;
+    --muted:#151515;
+    --stroke:#111111;
+    --cardRadius: 18px;
+    --gap: 22px;
+
+    --btnRed:#f44336;
+    --btnRedHover:#e93a2e;
+
+    --yellow: linear-gradient(135deg, #a855f7, #ec4899);
+    --green:#2f7d32;
+  }
+
+  /* Section container */
+  .meet-section{
+    background: var(--bg);
+    color: var(--text);
+    padding: 56px 0 80px;
+  }
+
+  .meet-wrap{
+    width: min(1200px, 92vw);
+    margin: 0 auto;
+  }
+
+  /* Top header row */
+  .meet-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .meet-title{
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    font-size: clamp(46px, 5vw, 74px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    font-weight: 900;
+    margin: 0 0 14px;
+  }
+
+  .meet-subtitle{
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    font-size: 20px;
+    line-height: 1.45;
+    color: #1a1a1a;
+    font-weight: 500;
+  }
+
+  /* Arrow controls */
+  .meet-controls{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    padding-top: 16px;
+  }
+
+  .circle-btn{
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    border: 2px solid var(--stroke);
+    background: transparent;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .circle-btn:hover{ background:#f4f4f4; }
+  .circle-btn:active{ transform: scale(0.96); }
+
+  /* Carousel row */
+  .meet-carousel{
+    display:flex;
+    align-items:stretch;
+    gap: var(--gap);
+    overflow:hidden; /* matches screenshot (no visible scrollbar) */
+    scroll-behavior:smooth;
+    padding: 0;
+  }
+
+  .meet-card{
+    flex: 0 0 220px;
+    height: 320px;
+    border-radius: var(--cardRadius);
+    overflow:hidden;
+    background:#eaeaea;
+  }
+
+  /* Slightly different sizes like the screenshot */
+  .meet-card:nth-child(1){ flex-basis: 190px; }
+  .meet-card:nth-child(2){ flex-basis: 320px; }
+  .meet-card:nth-child(3){ flex-basis: 220px; }
+  .meet-card:nth-child(4){ flex-basis: 220px; }
+  .meet-card:nth-child(5){ flex-basis: 260px; }
+
+  .meet-card--image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  /* Stat cards */
+  .meet-card--stat{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .meet-card--yellow{ background: var(--yellow); }
+  .meet-card--green{ background: var(--green); }
+
+  .stat-inner{
+    text-align:center;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color:#ff3b2f; /* red-ish for yellow card text like screenshot */
+  }
+  .meet-card--green .stat-inner{ color:#f4b000; } /* yellow text on green */
+
+  .stat-big{
+    font-weight: 900;
+    font-size: 62px;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .stat-small{
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.06em;
+  }
+
+   .stat-box span{
+    font-size: medium;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 1000;
+  
+  }
+
+  /* CTA bottom-right */
+  .meet-cta{
+    display:flex;
+    justify-content:flex-end;
+    margin-top: 44px;
+  }
+
+  .meet-btn{
+    display:inline-flex;
+    align-items:center;
+    gap: 12px;
+    background: var(--btnRed);
+    color:#fff;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    padding: 18px 28px;
+    border-radius: 12px;
+    text-decoration:none;
+    transition: background .12s ease, transform .12s ease;
+  }
+  .meet-btn:hover{ background: var(--btnRedHover); }
+  .meet-btn:active{ transform: translateY(1px); }
+
+  .meet-btn-icon{
+    font-size: 18px;
+    transform: translateY(-1px);
+  }
+
+  /* Responsive */
+  @media (max-width: 820px){
+    .meet-top{
+      flex-direction:column;
+      align-items:flex-start;
+    }
+    .meet-controls{
+      padding-top: 4px;
+    }
+    .meet-carousel{
+      overflow:auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .meet-carousel::-webkit-scrollbar{ display:none; }
+  }
+</style>
+
+<script>
+  (function () {
+    const track = document.getElementById("meetCarousel");
+    const prev = document.getElementById("meetPrev");
+    const next = document.getElementById("meetNext");
+
+    // Scroll roughly one card-width per click (feels like carousel arrows)
+    const scrollByAmount = () => Math.min(track.clientWidth * 0.7, 520);
+
+    prev.addEventListener("click", () => {
+      track.scrollBy({ left: -scrollByAmount(), behavior: "smooth" });
+    });
+
+    next.addEventListener("click", () => {
+      track.scrollBy({ left: scrollByAmount(), behavior: "smooth" });
+    });
+  })();
+</script>
+
+
+<section class="gif-factory">
+  <!-- Background mosaic -->
+  <div class="gif-wall">
+    <!-- repeat as many as you want -->
+    <img src="images/pic1.jpg" alt="">
+    <img src="images/pic2.png" alt="">
+    <img src="images/pic3.png" alt="">
+    <img src="images/pic4.png" alt="">
+    <img src="images/pic5.png" alt="">
+    <img src="images/pic6.png" alt="">
+    <img src="images/pic7.png" alt="">
+    <img src="images/pic8.png" alt="">
+    <img src="images/pic9.png" alt="">
+    <img src="images/pic10.jpg" alt="">
+    <img src="images/pic5.png" alt="">
+    <img src="images/pic6.png" alt="">
+    <img src="images/pic7.png" alt="">
+    <img src="images/pic8.png" alt="">
+    <img src="images/pic9.png" alt="">
+  </div>
+
+  <!-- Foreground content -->
+  <div class="gif-container">
+    <!-- LEFT -->
+    <div class="gif-text">
+      <h2>Sloth GIF<br>Factory</h2>
+
+      <p>
+        Sloth has become a universal<br>
+        language, with millions of gif shares<br>
+        doing the talking when words fall short.
+      </p>
+
+      <button class="ponke-btn">
+        ✨ Sloth ME
+      </button>
+
+      <div class="gif-links">
+        <a href="#">View on Tenor ↗</a>
+        <a href="#">View on Giphy ↗</a>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="gif-card">
+      <img src="images/gif.gif" alt="Sloth GIF">
+    </div>
+  </div>
+</section>
+
+<style>
+/* SECTION */
+.gif-factory{
+  position: relative;
+  background: #ffffff;
+  padding: 90px 0;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* BACKGROUND GIF WALL */
+.gif-wall{
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 24px;
+  opacity: 0.07;
+  filter: grayscale(100%);
+  pointer-events: none;
+}
+
+.gif-wall img{
+  width: 100%;
+  border-radius: 14px;
+}
+
+/* CONTENT WRAPPER */
+.gif-container{
+  position: relative;
+  z-index: 2;
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+/* LEFT TEXT */
+.gif-text h2{
+  font-size: 64px;
+  line-height: 1.05;
+  font-weight: 900;
+  margin-bottom: 22px;
+  color: #000;
+}
+
+.gif-text p{
+  font-size: 20px;
+  line-height: 1.5;
+  color: #111;
+  margin-bottom: 34px;
+  max-width: 460px;
+}
+
+/* BUTTON */
+.ponke-btn{
+  background: #f5b000;
+  color: #000;
+  font-weight: 800;
+  font-size: 16px;
+  padding: 16px 28px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.ponke-btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(245,176,0,.35);
+}
+
+/* LINKS */
+.gif-links{
+  margin-top: 22px;
+  display: flex;
+  gap: 26px;
+}
+
+.gif-links a{
+  font-size: 14px;
+  color: #666;
+  text-decoration: none;
+}
+
+.gif-links a:hover{
+  text-decoration: underline;
+}
+
+/* RIGHT GIF CARD */
+.gif-card{
+  background: #fff;
+  border-radius: 22px;
+  overflow: hidden;
+  width: 75%;
+  margin-left: auto;
+}
+
+.gif-card img{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px){
+  .gif-container{
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .gif-card{
+    margin: 0 auto;
+  }
+
+  .gif-text h2{
+    font-size: 48px;
+  }
+}
+
+.pt-art {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.pt-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* Makes it fill perfectly */
+  display: block;
+}
+
+
+</style>
+
+<section class="ponke-token">
+  <div class="pt-wrap">
+    <!-- Header -->
+    <header class="pt-head">
+      <h2 class="pt-title">Sloth NFT</h2>
+      <p class="pt-sub">
+        True community ownership guided by balanced<br />
+        distribution and open access for everyone.
+      </p>
+    </header>
+
+    <!-- Main grid -->
+    <div class="pt-grid">
+      <!-- Left image card -->
+      <div class="pt-art">
+        <img src="images/gif2.gif" alt="sloth token art" />
+      </div>
+
+      <!-- Right info card -->
+      <div class="pt-card">
+        <div class="pt-card-inner">
+          <div class="pt-kicker">TOTAL SUPPLY</div>
+          <div class="pt-supply">1.5K</div>
+
+          <div class="pt-pills">
+            <span class="pt-pill">FAIRLY LAUNCHED</span>
+            <span class="pt-pill">FULLY CIRCULATING</span>
+            <span class="pt-pill">WELL DISTRIBUTED</span>
+            <span class="pt-pill">MULTI-CHAIN</span>
+          </div>
+
+          <h3 class="pt-h3">Sloth is on Base</h3>
+          <p class="pt-desc">
+            The Sloth Squad has expanded its territory. Now live exclusively on Base, delivering faster transactions and seamless accessibility for everyone.
+          </p>
+
+          <div class="pt-chains">
+            
+
+            <!-- Base chain card -->
+            <a class="pt-chain" href="#">
+              <div class="pt-chain-left">
+                <div class="pt-chain-icon pt-chain-icon--base">
+                  <img src="images/base.jpg" alt="Base" />
+                </div>
+                <div class="pt-chain-text">
+                  <div class="pt-chain-name">BASE</div>
+                  <div class="pt-chain-sub">MAIN CHAIN</div>
+                </div>
+              </div>
+
+              <div class="pt-chain-go" aria-hidden="true">
+                <span class="pt-go-circle">↗</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="pt-cta">
+      <a class="pt-buy" href="#">
+        BUY SLOTH NFT <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ===== Ponke Token Section ===== */
+.ponke-token{
+  background:#fff;
+  padding: 70px 0 90px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:#0b0b0b;
+}
+
+.pt-wrap{
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+}
+
+/* Header */
+.pt-head{
+  text-align:center;
+  margin-bottom: 44px;
+}
+
+.pt-title{
+  font-size: clamp(44px, 5vw, 78px);
+  font-weight: 900;
+  line-height: 1;
+  margin: 0 0 14px;
+  letter-spacing: -0.03em;
+}
+
+.pt-sub{
+  font-size: 20px;
+  line-height: 1.45;
+  margin: 0;
+  color:#141414;
+  font-weight: 600;
+}
+
+/* Grid */
+.pt-grid{
+  display:grid;
+  grid-template-columns: 420px 1fr;
+  gap: 42px;
+  align-items: stretch;
+}
+
+/* Left artwork */
+.pt-art{
+  border-radius: 18px;
+  overflow:hidden;
+  background:#f3f3f3;
+  height: 520px;
+}
+
+.pt-art img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  display:block;
+}
+
+/* Right card */
+.pt-card{
+  background:#f3f4f6;
+  border-radius: 22px;
+  padding: 34px 36px;
+}
+
+.pt-card-inner{
+  height: 100%;
+}
+
+.pt-kicker{
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color:#0e0e0e;
+  margin-bottom: 10px;
+}
+
+.pt-supply{
+  font-size: 86px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin: 0 0 22px;
+}
+
+.pt-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.pt-pill{
+  display:inline-flex;
+  align-items:center;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background:#ef4436;
+  color:#fff;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.pt-h3{
+  font-size: 34px;
+  font-weight: 900;
+  margin: 12px 0 10px;
+  letter-spacing: -0.02em;
+}
+
+.pt-desc{
+  margin: 0 0 26px;
+  max-width: 650px;
+  color:#111;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* Chain cards */
+.pt-chains{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.pt-chain{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  background:#ffffff;
+  border-radius: 16px;
+  padding: 16px 18px;
+  text-decoration:none;
+  color:inherit;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.pt-chain:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+}
+
+.pt-chain-left{
+  display:flex;
+  align-items:center;
+  gap: 12px;
+}
+
+.pt-chain-icon{
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display:grid;
+  place-items:center;
+  background:#0b0b0b;
+  overflow:hidden;
+}
+
+.pt-chain-icon img{
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display:block;
+}
+
+/* Base icon box is white like screenshot */
+.pt-chain-icon--base{
+  background:#ffffff;
+  border: 1px solid rgba(0,0,0,0.10);
+}
+
+.pt-chain-text{
+  display:flex;
+  flex-direction:column;
+  gap: 2px;
+}
+
+.pt-chain-name{
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.pt-chain-sub{
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color:#6b6b6b;
+}
+
+/* Right arrow circle */
+.pt-go-circle{
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background:#f3f4f6;
+  display:grid;
+  place-items:center;
+  font-weight: 900;
+  color:#111;
+}
+
+/* Bottom CTA */
+.pt-cta{
+  display:flex;
+  justify-content:center;
+  margin-top: 42px;
+}
+
+.pt-buy{
+  display:inline-flex;
+  align-items:center;
+  gap: 10px;
+  padding: 16px 30px;
+  border-radius: 14px;
+  background:#f5b000;
+  color:#0b0b0b;
+  text-decoration:none;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.pt-buy:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(245,176,0,0.35);
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .pt-grid{
+    grid-template-columns: 1fr;
+  }
+  .pt-art{
+    height: 420px;
+  }
+  .pt-chains{
+    grid-template-columns: 1fr;
+  }
+  .pt-card{
+    padding: 28px 22px;
+  }
+  .pt-supply{
+    font-size: 72px;
+  }
+}
+
+</style>
+
+  <section class="world-of-ponke">
+  <div class="container world-content">
+
+    
+    <!-- LEFT TEXT -->
+   <div class="text-area">
+  <h2>
+    <span class="line-1">World Of</span>
+    <span class="line-2">Sloth</span>
+  </h2>
+
+  <p>
+    From viral memes to real-world events, we're building more than just a brand.
+    We're building a legacy that bridges the gap between internet culture and
+    tokenized entertainment.
+  </p>
+
+<div class="grid-area">
+      <div class="card">
+        <img src="images/pic3.png">
+      </div>
+
+      <div class="card green">
+        <span>
+          I Am Sloth,<br />
+          You Are Sloth,<br />
+          We Are Sloth!
+        </span>
+      </div>
+
+      <div class="card">
+        <img src="images/pic5.png">
+      </div>
+      <div class="card">
+        <img src="images/pic7.png">
+      </div>
+      <div class="card tall">
+        <img src="images/pic6.png">
+      </div>
+      <div class="card tall">
+        <img src="images/pic8.png">
+      </div>
+      </div>
+
+</div>
+
+
+    <!-- RIGHT GRID -->
+    <div class="grid-area">
+      <div class="card tall">
+        <img src="images/pic4.png">
+      </div>
+      
+      <div class="card tall">
+        <img src="images/pic1.jpg">
+      </div>
+
+      <div class="card insta">
+        <span>Follow<br />on Insta</span>
+      </div>
+
+      <div class="card">
+        <img src="images/pic2.png">
+      </div>
+
+      <div class="card green">
+        <span>
+          I Am Sloth,<br />
+          You Are Sloth,<br />
+          We Are Sloth!
+        </span>
+      </div>
+
+      <div class="card">
+        <img src="images/pic9.png">
+      </div>
+      <div class="card">
+        <img src="images/pic10.jpg">
+      </div>
+      <div class="card">
+        <img src="images/pic11.png">
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    STAY UPDATED ON <span>X</span>
+  </div>
+</section>
+
+<!-- sloth Section -->
+<section class="ponke-section">
+  <h2 class="ponke-title">I am Sloth, You are Sloth, We are Sloth!</h2>
+
+  <div class="ponke-slider">
+    <div class="ponke-track">
+
+      <!-- CARD -->
+      <div class="ponke-card">
+        <img src="images/art1.png" alt="sloth 1">
+      </div>
+
+      <div class="ponke-card">
+        <img src="images/art2.png" alt="sloth 2">
+      </div>
+
+      <div class="ponke-card">
+        <img src="images/art3.png" alt="sloth 3">
+      </div>
+
+      <div class="ponke-card">
+        <img src="images/art4.png" alt="sloth 4">
+      </div>
+
+      <div class="ponke-card">
+        <img src="images/art5.png" alt="sloth 5">
+      </div>
+
+      <div class="ponke-card">
+        <img src="images/art6.png" alt="sloth 6">
+      </div>
+
+      <div class="ponke-card">
+        <img src="images/art2.png" alt="sloth 7">
+      </div>
+
+      <!-- DUPLICATE FOR SEAMLESS LOOP -->
+      <div class="ponke-card">
+        <img src="images/art1.png" alt="sloth 1 duplicate">
+      </div>
+
+      <div class="ponke-card">
+        <img src="images/art2.png" alt="sloth 2 duplicate">
+      </div>
+
+      <div class="ponke-card">
+        <img src="images/art3.png" alt="sloth 3 duplicate">
+      </div>
+
+      <div class="ponke-card">
+        <img src="images/art4.png" alt="sloth 4 duplicate">
+      </div>
+
+      <div class="ponke-card">
+        <img src="images/art5.png" alt="sloth 5 duplicate">
+      </div>
+
+      <div class="ponke-card">
+        <img src="images/art6.png" alt="sloth 6 duplicate">
+      </div>
+
+      <div class="ponke-card">
+        <img src="images/art3.png " alt="sloth  7 duplicate">
+      </div>
+
+    </div>
+
+    
+  </div>
+
+ 
+</section>
+
+<style>
+.ponke-section {
+  width: 100%;
+  padding: 80px 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.ponke-title {
+  text-align: center;
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 50px;
+  color: #000;
+}
+
+.ponke-slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+.ponke-track {
+  display: flex;
+  gap: 25px;
+  width: max-content;
+  animation: scroll-left 35s linear infinite;
+}
+
+.ponke-card {
+  width: 230px;
+  height: 230px;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+
+  border-radius: 25px;
+  overflow: hidden; /* IMPORTANT */
+  flex-shrink: 0;
+}
+
+.ponke-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  /* fills perfectly */
+  display: block;
+}
+
+
+/* AUTO MOVE RIGHT → LEFT */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+</style>
+
+<section class="partners">
+  <div class="partners-wrap">
+
+    <h2 class="partners-title">Partners</h2>
+    <p class="partners-sub">
+      We&apos;re building the future of the Ponke brand alongside<br>
+      the best in the industry.
+    </p>
+
+    <div class="partners-grid">
+      <!-- Row 1 -->
+      <div class="partner-card"><img src="images/p1.png" alt="RIPNDIP"></div>
+      <div class="partner-card"><img src="images/p2.png" alt="MoonPay"></div>
+      <div class="partner-card"><img src="images/p3.png" alt="OpenSea"></div>
+      <div class="partner-card"><img src="images/p4.png" alt="Hello Moon"></div>
+      <div class="partner-card"><img src="images/p5.png" alt="JPOOL"></div>
+
+      <!-- Row 2 -->
+      <div class="partner-card"><img src="images/p6.png" alt="Solana Foundation"></div>
+      <div class="partner-card"><img src="images/p7.png" alt="Aero"></div>
+      <div class="partner-card"><img src="images/p8.png" alt="Base"></div>
+      <div class="partner-card"><img src="images/p9.png" alt="Travala.com"></div>
+      <div class="partner-card"><img src="images/p10.png" alt="Alchemy"></div>
+
+      <!-- Row 3 -->
+      <div class="partner-card"><img src="images/p11.png" alt="Wormhole"></div>
+      
+    </div>
+
+  </div>
+</section>
+
+<style>
+.partners{
+  background:#fff;
+  padding: 90px 0 110px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:#0b0b0b;
+}
+
+.partners-wrap{
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.partners-title{
+  font-size: clamp(48px, 6vw, 84px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px;
+}
+
+.partners-sub{
+  font-size: 18px;
+  font-weight: 600;
+  color:#1a1a1a;
+  line-height: 1.45;
+  margin: 0 auto 46px;
+  max-width: 700px;
+}
+
+.partners-grid{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 22px;
+}
+
+.partner-card{
+  background:#f2f2f2;
+  border-radius: 22px;
+  height: 112px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 18px 22px;
+}
+
+/* logo sizing */
+.partner-card img{
+  max-width: 78%;
+  max-height: 60px;
+  width: auto;
+  height: auto;
+  display:block;
+  object-fit: contain;
+  filter: saturate(1.02);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px){
+  .partners-grid{ grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 860px){
+  .partners-grid{ grid-template-columns: repeat(3, 1fr); }
+  .partner-card{ height: 104px; }
+}
+
+@media (max-width: 560px){
+  .partners-grid{ grid-template-columns: repeat(2, 1fr); }
+  .partners-sub br{ display:none; } /* remove forced line break on small screens */
+}
+
+
+</style>
+
+<footer class="footer">
+
+  <img src="images/footer.png" class="footer-skyline" alt="">
+
+  <div class="footer-content">
+    <div class="footer-cols">
+      <div>
+        <h4>About us</h4>
+        <a href="#">About</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+
+      <div>
+        <h4>Support</h4>
+        <a href="#">Contact</a>
+        <a href="#">Safety tips</a>
+      </div>
+
+      <div>
+        <h4>Resources</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+  </div>
+
+</footer>
+
+
+
+
+<style>
+.footer{
+  position: relative;
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
+  color: #fff;
+  padding-top: 220px;  /* space for skyline */
+  padding-bottom: 80px;
+  overflow: hidden;
+}
+
+/* Skyline fixed to top */
+.footer-skyline{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Footer content layout */
+.footer-content{
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+}
+
+.footer-cols{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 80px;
+}
+
+.footer-cols h4{
+  font-size: 18px;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+.footer-cols a{
+  display: block;
+  margin-bottom: 10px;
+  color: #f3e8ff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.footer-cols a:hover{
+  color: #ffffff;
+}
+
+</style>
+
+<script>
+  // Blur background on scroll
+  const navbar = document.getElementById("navbar");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 20) navbar.classList.add("scrolled");
+    else navbar.classList.remove("scrolled");
+  });
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById("menuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  menuBtn.addEventListener("click", () => {
+    const isOpen = mobileMenu.style.display === "flex";
+    mobileMenu.style.display = isOpen ? "none" : "flex";
+    menuBtn.classList.toggle("active");
+    menuBtn.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  // Close menu when clicking a link
+  mobileMenu.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => {
+      mobileMenu.style.display = "none";
+      menuBtn.classList.remove("active");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>
+
+<script type="module">
+  import { EthereumProvider } from "https://esm.sh/@walletconnect/ethereum-provider@2.23.5";
+
+  // ====== CONFIG ======
+  const BASE_CHAIN_ID_DEC = 8453;
+  const BASE_CHAIN_ID_HEX = "0x2105";
+  const BASE_MAINNET = {
+    chainId: BASE_CHAIN_ID_HEX,
+    chainName: "Base",
+    nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+    rpcUrls: ["https://mainnet.base.org"],
+    blockExplorerUrls: ["https://basescan.org"],
+  };
+
+  const WC_PROJECT_ID = "f4b41f8562608df84ed5f976a0104637"; // required
+
+  // ====== UI ELEMENTS ======
+  const walletBtn = document.getElementById("walletBtn");
+  const walletMenu = document.getElementById("walletMenu");
+  const disconnectBtn = document.getElementById("disconnectBtn");
+
+  const walletModal = document.getElementById("walletModal");
+  const walletModalClose = document.getElementById("walletModalClose");
+  const walletModalBackdrop = document.getElementById("walletModalBackdrop");
+  const optMetaMask = document.getElementById("optMetaMask");
+  const optWalletConnect = document.getElementById("optWalletConnect");
+
+  // ====== STATE ======
+  let activeType = null; // "metamask" | "walletconnect"
+  let wcProvider = null;
+  let ethersProvider = null;
+  let signer = null;
+  let currentAddress = null;
+
+  // ====== HELPERS ======
+  const short = (a) => a ? `${a.slice(0,6)}...${a.slice(-4)}` : "";
+
+  function setConnectedUI(address) {
+    currentAddress = address;
+    walletBtn.innerHTML = `
+      <div class="wallet-connected">
+        <div class="wallet-network"><span class="wallet-dot"></span>Base ETH</div>
+        <div class="wallet-address">${short(address)}</div>
+      </div>
+    `;
+  }
+
+  function setDisconnectedUI() {
+    currentAddress = null;
+    walletBtn.textContent = "Connect Wallet";
+    walletMenu.classList.add("hidden");
+  }
+
+  function openModal() {
+    walletModal.classList.remove("hidden");
+    walletModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeModal() {
+    walletModal.classList.add("hidden");
+    walletModal.setAttribute("aria-hidden", "true");
+  }
+
+  async function ensureBaseInjected(ethereum) {
+    try {
+      await ethereum.request({
+        method: "wallet_switchEthereumChain",
+        params: [{ chainId: BASE_CHAIN_ID_HEX }],
+      });
+    } catch (err) {
+      if (err?.code === 4902) {
+        await ethereum.request({
+          method: "wallet_addEthereumChain",
+          params: [BASE_MAINNET],
+        });
+      } else {
+        throw err;
+      }
+    }
+  }
+
+  // ====== CONNECT: MetaMask ======
+  async function connectMetaMask() {
+    if (!window.ethereum || !window.ethereum.isMetaMask) {
+      alert("MetaMask not detected in this browser.");
+      return;
+    }
+    await window.ethereum.request({ method: "eth_requestAccounts" });
+    await ensureBaseInjected(window.ethereum);
+
+    ethersProvider = new ethers.BrowserProvider(window.ethereum);
+    signer = await ethersProvider.getSigner();
+    const addr = await signer.getAddress();
+
+    activeType = "metamask";
+    setConnectedUI(addr);
+    closeModal();
+  }
+
+  // ====== CONNECT: WalletConnect ======
+  async function connectWalletConnect() {
+    if (!WC_PROJECT_ID || WC_PROJECT_ID.includes("PASTE_")) {
+      alert("Add your WalletConnect projectId in the code first.");
+      return;
+    }
+
+    wcProvider = await EthereumProvider.init({
+      projectId: WC_PROJECT_ID,
+      showQrModal: true,
+      optionalChains: [BASE_CHAIN_ID_DEC],
+      rpcMap: { [BASE_CHAIN_ID_DEC]: "https://mainnet.base.org" },
+      metadata: {
+        name: "Sloth Squad NFT",
+        description: "Mint & view Sloth Squad NFTs on Base",
+        url: window.location.origin,
+        icons: ["https://yourdomain.com/icon.png"], // optional
+      },
+    });
+
+    await wcProvider.connect();
+
+    ethersProvider = new ethers.BrowserProvider(wcProvider);
+    signer = await ethersProvider.getSigner();
+    const addr = await signer.getAddress();
+
+    activeType = "walletconnect";
+    setConnectedUI(addr);
+    closeModal();
+
+    wcProvider.on("disconnect", () => {
+      activeType = null;
+      wcProvider = null;
+      ethersProvider = null;
+      signer = null;
+      setDisconnectedUI();
+    });
+  }
+
+  // ====== DISCONNECT ======
+  async function disconnect() {
+    walletMenu.classList.add("hidden");
+
+    // WalletConnect: real disconnect
+    if (activeType === "walletconnect" && wcProvider) {
+      try {
+        await wcProvider.disconnect();
+      } catch (e) {
+        console.error(e);
+      }
+      activeType = null;
+      wcProvider = null;
+      ethersProvider = null;
+      signer = null;
+      setDisconnectedUI();
+      return;
+    }
+
+    // MetaMask: cannot truly disconnect programmatically
+    if (activeType === "metamask") {
+      // We only reset your UI state.
+      // User can remove site in MetaMask > Connected sites.
+      activeType = null;
+      ethersProvider = null;
+      signer = null;
+      setDisconnectedUI();
+      return;
+    }
+
+    setDisconnectedUI();
+  }
+
+  // ====== BUTTON + MENU BEHAVIOR ======
+  walletBtn.addEventListener("click", () => {
+    // If connected: toggle disconnect menu
+    if (currentAddress) {
+      walletMenu.classList.toggle("hidden");
+      return;
+    }
+    // If not connected: show options
+    openModal();
+  });
+
+  disconnectBtn.addEventListener("click", disconnect);
+
+  // Close modal
+  walletModalClose.addEventListener("click", closeModal);
+  walletModalBackdrop.addEventListener("click", closeModal);
+
+  // Options
+  optMetaMask.addEventListener("click", async () => {
+    try { await connectMetaMask(); } catch (e) { console.error(e); alert(e?.message || "MetaMask connect failed"); }
+  });
+
+  optWalletConnect.addEventListener("click", async () => {
+    try { await connectWalletConnect(); } catch (e) { console.error(e); alert(e?.message || "WalletConnect failed"); }
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!walletMenu.classList.contains("hidden")) {
+      const wrap = document.querySelector(".wallet-wrap");
+      if (wrap && !wrap.contains(e.target)) walletMenu.classList.add("hidden");
+    }
+  });
+
+  // Optional: auto-detect already connected MetaMask on load
+  async function checkAlreadyConnected() {
+    if (!window.ethereum) return;
+    try {
+      const accounts = await window.ethereum.request({ method: "eth_accounts" });
+      if (accounts && accounts.length) {
+        // If chain not base, we still show address; user can click to switch later
+        activeType = window.ethereum.isMetaMask ? "metamask" : null;
+        setConnectedUI(accounts[0]);
+      }
+    } catch (e) {}
+  }
+  checkAlreadyConnected();
+
+  // Update UI if user changes accounts in MetaMask
+  if (window.ethereum) {
+    window.ethereum.on("accountsChanged", (accounts) => {
+      if (!accounts.length) {
+        activeType = null;
+        setDisconnectedUI();
+      } else {
+        setConnectedUI(accounts[0]);
+      }
+    });
+  }
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+
+</body>
+</html>
